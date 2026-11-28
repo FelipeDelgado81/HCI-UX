@@ -6,6 +6,8 @@ UFROSafe is a mobile-first concept that helps students, staff, and faculty repor
 
 > This repository documents a UXD/HCI design project. It describes a design proposal and its supporting artifacts; it is not documentation for a deployed reporting service.
 
+## Figma: https://www.figma.com/design/bRo8jpToOllqF5iKzCZG5N/UFROSafe?node-id=45-5&t=Pt9uPxCbg5XBiOCH-1
+
 ## Contents
 
 - [Problem and proposal](#problem-and-proposal)
