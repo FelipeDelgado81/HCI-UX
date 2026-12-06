@@ -10,6 +10,12 @@ UFROSafe is a mobile-first concept that helps students, staff, and faculty repor
 
 ## AI LOG: https://github.com/TilinInsano312/UFROSafe-ux-develop
 
+## Members:
+  - Felipe Delgado
+  - Lorenzo Lopez
+  - Vicente Salazar
+  - Tomas Jaurez
+
 ## Contents
 
 - [Problem and proposal](#problem-and-proposal)
