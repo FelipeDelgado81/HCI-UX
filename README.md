@@ -29,6 +29,7 @@ UFROSafe is a mobile-first concept that helps students, staff, and faculty repor
   - [Skeleton: low-fidelity design](#4-skeleton-low-fidelity-design)
   - [Surface: high-fidelity interfaces](#5-surface-high-fidelity-interfaces)
 - [Usability, accessibility, and iteration](#usability-accessibility-and-iteration)
+- [Heuristic evaluation](#heuristic-evaluation)
 - [Milestone 1 feedback and changes](#milestone-1-feedback-and-changes)
 - [Milestone 2: Human–AI interaction self-audit](#milestone-2-humanai-interaction-self-audit)
 - [AI usage log](#ai-usage-log)
@@ -234,6 +235,44 @@ The paper sketches defined four areas: report history, risk map, report form, an
 
 The interface should prioritize readable text, sufficient contrast, accessible touch targets, clear visual hierarchy, low cognitive load, and one-handed mobile use where practical. Privacy choices should be explained before report details are requested. Emergency situations should be directed to the appropriate official channel.
 
+## Heuristic evaluation
+
+The prototype was reviewed with Nielsen's ten usability heuristics in the course workshop (*Taller Heurística*, 9 November 2026). Three evaluators (Diego Aido, Vicente Hernández, and Rocío Pérez) listed problems individually, consolidated them into 12 problems, and rated each one for severity and frequency. Criticality is the sum of both ratings, averaged across the three evaluators. The full report is in [`docs/Heuristic_Evaluation_Report.pdf`](./docs/Heuristic_Evaluation_Report.pdf).
+
+### Results and changes
+
+The five problems with the highest average criticality (IDs 11, 8, 2, 3, and 4) were prioritised and all five are fixed in the current prototype. Each row states the heuristic, the average criticality, and what changed.
+
+| ID | Problem | Heuristic | Avg. criticality | Status | Change in the prototype | Screens |
+| --- | --- | --- | --- | --- | --- | --- |
+| 11 | It was unclear where the report goes and how updates appear. | Visibility of system status | 5.3 | Fixed | The status screen names the next step (*el equipo de Prevención revisará tu caso*) and shows a five-state timeline. The confirmation screen offers progress notifications, and a notification opens the updated status. | C03, C03.0–C03.5, A08, N01 |
+| 8 | *Golpe o choque* and *Otra situación* did not respond in the map filter. | Error prevention | 4.6 | Fixed | Every situation filter now has a selected state, and an empty filter shows *Sin reportes con este filtro*. | B03, B03S, B03SG, B03SO, B04 |
+| 2 | Tracking was ambiguous for anonymous versus identified reports. | Visibility of system status | 4.3 | Fixed | Both privacy screens now use parallel wording: anonymous reports are tracked with a code, identified reports in *Mis reportes* and with the code. *Mis reportes* states that anonymous reports are checked with their code. | A02, A02I, C02 |
+| 3 | No success screen after sending. | Visibility of system status | 4.3 | Fixed | *Reporte recibido* shows the tracking code, explains that "received" does not mean "resolved", and offers *Ver estado* and progress notifications. | A08 |
+| 4 | Emergency numbers had no direct call action. | Flexibility and efficiency of use | 4.3 | Fixed | Each emergency card now opens the phone dialler (`tel:` link), and the section labels say *toca para llamar*. Internal UFRO numbers are listed first. | E00 |
+| 1 | Few ways to return to Home. | User control and freedom | 4.0 | Fixed | The bottom navigation, with *Inicio*, is on every screen, including form steps. | All screens |
+| 5 | Main buttons sat too low on the screen. | Aesthetic and minimalist design | 3.3 | Fixed | All buttons sit above the bottom navigation and the system home indicator. | All screens |
+| 7 | Selection buttons changed shape inconsistently (*Todos los campus*). | Consistency and standards | 3.6 | Fixed | Selected options share one style (outlined card with a check) in the campus and situation lists. | B03, B03S |
+| 6 | Too much empty space on the location screens. | Aesthetic and minimalist design | 4.0 | Not addressed yet | Pending for the next iteration. | A03, A03S |
+| 9 | Location confirmation is a separate screen. | Flexibility and efficiency of use | 3.6 | Not addressed yet | A typed place now continues without an extra screen (A03W); the separate confirmation remains only after *Usar mi ubicación*. | A03, A03W, A03S |
+| 10 | No sign-in for reporting with identity. | Recognition rather than recall | 4.0 | Not addressed yet | Accounts are outside the product scope; the identity option is still shown without a sign-in flow. | A01, A02I |
+| 12 | No way to withdraw a sent report. | User control and freedom | 3.6 | Not addressed yet | Pending for the next iteration. | C02, C03 |
+
+<table>
+  <tr>
+    <td align="center"><img src="./assets/heuristic/HE_11_C03_Status.png" width="180" alt="Report status with five states"><br><sub>ID 11 · C03 status</sub></td>
+    <td align="center"><img src="./assets/heuristic/HE_08_B03SG_Filter.png" width="180" alt="Map filter with Golpe o choque selected"><br><sub>ID 8 · B03SG filter</sub></td>
+    <td align="center"><img src="./assets/heuristic/HE_02_A02_Anonymous.png" width="180" alt="Anonymous report screen"><br><sub>ID 2 · A02 anonymous</sub></td>
+    <td align="center"><img src="./assets/heuristic/HE_02_A02I_Identified.png" width="180" alt="Identified report screen"><br><sub>ID 2 · A02I identified</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="./assets/heuristic/HE_03_A08_Confirmation.png" width="180" alt="Report received confirmation"><br><sub>ID 3 · A08 confirmation</sub></td>
+    <td align="center"><img src="./assets/heuristic/HE_04_E00_Call_Links.png" width="180" alt="Emergency numbers with call links"><br><sub>ID 4 · E00 call links</sub></td>
+    <td align="center"><img src="./assets/heuristic/HE_05_C02_My_Reports.png" width="180" alt="My reports list"><br><sub>IDs 1, 2, 5 · C02</sub></td>
+    <td></td>
+  </tr>
+</table>
+
 ## Milestone 1 feedback and changes
 
 The table below lists each observation received at the Milestone 1 presentation and the change made in the Figma prototype.
@@ -355,6 +394,7 @@ Each prompt is stored verbatim, with its author, tool, date, three human decisio
 | Milestone 2 HAI self-audit and photo-check redesign (A05, A05T, A05IA, A05FR) | Claude Code; instruction: draft and complete the self-audit with the 18 guidelines, including the error matrix and the redesign. | The judgments, the error matrix, and the redesign were drafted by the AI. The team still has to review them together before submission, especially G5 and G6, which require diverse evaluators. |
 | Customer Journey Map update for Milestone 2 | Claude Code; instruction: adapt the Customer Journey Map to the rubric with what was implemented. | The AI translated the team's Milestone 1 map into English and added the interfaces and AI layer rows; the stages, needs, barriers, and opportunities are the team's own. The team still has to review the new rows before submission. |
 | Benchmark update for Milestone 2 | Claude Code with web search; instruction: refactor the benchmark comparisons to reflect what the apps actually do. | The AI checked each comparison against public sources, rebuilt the table and the idea map, and listed the sources. The apps and the four idea-map categories are the team's own. The team still has to check the corrected claims before submission. |
+| Heuristic evaluation fixes and summary | Claude Code; instruction: apply the workshop results to the prototype and document them. | The evaluation, ratings, and priorities are the team's own (workshop report). The AI checked each of the 12 problems against the current prototype, added `tel:` call links to E00, aligned the tracking wording in A02 and A02I, and drafted this section. Problems 6, 9, 10, and 12 are left open for the team to decide. |
 
 This log does not claim AI assistance for research, personas, the canvas, the Milestone 1 benchmark, the Milestone 1 journey map, the navigation flow, or the low-fidelity wireframes.
 
@@ -370,9 +410,13 @@ The project is developed for the User Experience Design and Human-Computer Inter
 | [`assets/UserUX-1.png`](./assets/UserUX-1.png) | Student UX persona. |
 | [`assets/UserUX-2.png`](./assets/UserUX-2.png) | Infrastructure administrator UX persona. |
 | [`assets/UserUX-3.png`](./assets/UserUX-3.png) | Academic UX persona. |
-| [`assets/Benchmark.png`](./assets/Benchmark.png) | Competitor benchmark and feature synthesis. |
+| [`assets/Benchmark_M2.png`](./assets/Benchmark_M2.png) | Benchmark idea map, Milestone 2 (current). |
+| [`assets/Benchmark.png`](./assets/Benchmark.png) | Benchmark, Milestone 1 version. |
 | [`assets/Diagrama.png`](./assets/Diagrama.png) | Navigation flow / information-architecture diagram. |
-| [`assets/Customer_Journey_Map.png`](./assets/Customer_Journey_Map.png) | Customer Journey Map. |
+| [`assets/Customer_Journey_Map_M2.png`](./assets/Customer_Journey_Map_M2.png) | Customer Journey Map, Milestone 2 (current). |
+| [`assets/Customer_Journey_Map.png`](./assets/Customer_Journey_Map.png) | Customer Journey Map, Milestone 1 version. |
 | [`assets/Lowfi_wireframe1.jpg`](./assets/Lowfi_wireframe1.jpg) – [`Lowfi_wireframe6.jpg`](./assets/Lowfi_wireframe6.jpg) | Six photographed low-fidelity paper wireframes. |
 | [`assets/lofi/`](./assets/lofi/) | Digital low-fidelity wireframes exported from the Figma *Lo FI* page. |
 | [`assets/hd/`](./assets/hd/) | High-fidelity screens exported from the Figma prototype. |
+| [`assets/heuristic/`](./assets/heuristic/) | Screens that fix the problems from the heuristic evaluation. |
+| [`docs/Heuristic_Evaluation_Report.pdf`](./docs/Heuristic_Evaluation_Report.pdf) | Heuristic evaluation workshop report (Spanish). |
