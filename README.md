@@ -311,7 +311,7 @@ The audit covers only what is visible in the interface. It does not establish th
 
 ## AI usage log
 
-Generative AI was used only to iterate the high-fidelity interfaces in Figma, to draft this README, and to draft the Milestone 2 self-audit. Research, personas, the Value Proposition Canvas, the benchmark, the Customer Journey Map, the navigation flow, and the paper low-fidelity wireframes were produced by the team without AI.
+Generative AI was used only to iterate the high-fidelity interfaces in Figma, to draft this README, and to draft the Milestone 2 self-audit and the Milestone 2 update of the Customer Journey Map. Research, personas, the Value Proposition Canvas, the benchmark, the Milestone 1 Customer Journey Map, the navigation flow, and the paper low-fidelity wireframes were produced by the team without AI.
 
 Each prompt is stored verbatim, with its author, tool, date, three human decisions, and approval, in the [prompt log repository](https://github.com/TilinInsano312/UFROSafe-ux-develop/tree/default/ai_log/entries). The table below consolidates that log by artifact. Human decisions are taken from the team's own follow-up instructions and reviews recorded in those prompts.
 
@@ -330,7 +330,7 @@ Each prompt is stored verbatim, with its author, tool, date, three human decisio
 | Milestone 2 HAI self-audit and photo-check redesign (A05, A05T, A05IA, A05FR) | Claude Code; instruction: draft and complete the self-audit with the 18 guidelines, including the error matrix and the redesign. | The judgments, the error matrix, and the redesign were drafted by the AI. The team still has to review them together before submission, especially G5 and G6, which require diverse evaluators. |
 | Customer Journey Map update for Milestone 2 | Claude Code; instruction: adapt the Customer Journey Map to the rubric with what was implemented. | The AI translated the team's Milestone 1 map into English and added the interfaces and AI layer rows; the stages, needs, barriers, and opportunities are the team's own. The team still has to review the new rows before submission. |
 
-This log does not claim AI assistance for research, personas, the canvas, the benchmark, the journey map, the navigation flow, or the low-fidelity wireframes.
+This log does not claim AI assistance for research, personas, the canvas, the benchmark, the Milestone 1 journey map, the navigation flow, or the low-fidelity wireframes.
 
 ## Project context
 
