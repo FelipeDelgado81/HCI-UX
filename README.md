@@ -114,26 +114,33 @@ The diagram below is a **navigation flow / information-architecture diagram**. I
 
 ### 4. Skeleton: low-fidelity design
 
-Six photographed paper wireframes are available. Together they document low-fidelity screens for the report list/history, risk map, report form, and report details/status.
+The low-fidelity stage has two parts: hand-drawn paper sketches and digital grayscale wireframes in Figma.
 
-<details>
-<summary>View the six low-fidelity wireframes</summary>
+#### Paper sketches
 
-![Low-fidelity wireframe 1](./assets/Lowfi_wireframe1.jpg)
+Six photographed paper wireframes document the first screen concepts for the report list/history, risk map, report form, and report details/status.
 
-![Low-fidelity wireframe 2](./assets/Lowfi_wireframe2.jpg)
+| | | |
+| --- | --- | --- |
+| ![Low-fidelity wireframe 1](./assets/Lowfi_wireframe1.jpg) | ![Low-fidelity wireframe 2](./assets/Lowfi_wireframe2.jpg) | ![Low-fidelity wireframe 3](./assets/Lowfi_wireframe3.jpg) |
+| ![Low-fidelity wireframe 4](./assets/Lowfi_wireframe4.jpg) | ![Low-fidelity wireframe 5](./assets/Lowfi_wireframe5.jpg) | ![Low-fidelity wireframe 6](./assets/Lowfi_wireframe6.jpg) |
 
-![Low-fidelity wireframe 3](./assets/Lowfi_wireframe3.jpg)
+#### Digital low-fidelity wireframes
 
-![Low-fidelity wireframe 4](./assets/Lowfi_wireframe4.jpg)
+The digital low-fidelity set has 17 grayscale wireframes in Figma (page *Lo FI*). They cover every function in the navigation flow, including account and information, which were later left out of the HD scope.
 
-![Low-fidelity wireframe 5](./assets/Lowfi_wireframe5.jpg)
-
-![Low-fidelity wireframe 6](./assets/Lowfi_wireframe6.jpg)
-
-</details>
-
-The sketches show early screen concepts for the main reporting and follow-up experience.
+| | | | |
+| --- | --- | --- | --- |
+| ![Home](./assets/lofi/LoFi_01_Home.png) | ![Emergency check](./assets/lofi/LoFi_02_Emergency_Check.png) | ![Emergency protocol](./assets/lofi/LoFi_03_Emergency_Protocol.png) | ![Step 1: privacy](./assets/lofi/LoFi_04_Step1_Privacy.png) |
+| 1. Home | 2. Emergency check | 3. Emergency protocol | 4. Step 1: privacy |
+| ![Step 2: location](./assets/lofi/LoFi_05_Step2_Location.png) | ![Step 3: type of risk](./assets/lofi/LoFi_06_Step3_Type.png) | ![Step 4: evidence](./assets/lofi/LoFi_07_Step4_Evidence.png) | ![Step 5: review and send](./assets/lofi/LoFi_08_Step5_Review.png) |
+| 5. Step 2: location | 6. Step 3: type of risk | 7. Step 4: evidence | 8. Step 5: review and send |
+| ![Report sent](./assets/lofi/LoFi_09_Report_Sent.png) | ![Risk map](./assets/lofi/LoFi_10_Risk_Map.png) | ![Risk detail](./assets/lofi/LoFi_11_Risk_Detail.png) | ![Tracking](./assets/lofi/LoFi_12_Tracking.png) |
+| 9. Report sent | 10. Risk map | 11. Risk detail | 12. Tracking |
+| ![My reports](./assets/lofi/LoFi_13_My_Reports.png) | ![Report status](./assets/lofi/LoFi_14_Report_Status.png) | ![Account: sign in](./assets/lofi/LoFi_15_Account_Login.png) | ![Account: profile](./assets/lofi/LoFi_16_Account_Profile.png) |
+| 13. My reports | 14. Report status | 15. Account: sign in | 16. Account: profile |
+| ![Information](./assets/lofi/LoFi_17_Information.png) | | | |
+| 17. Information | | | |
 
 ### 5. Surface: high-fidelity interfaces
 
@@ -172,7 +179,7 @@ The prototype also includes states for a missing location, a photo that could no
 
 #### From low-fidelity to high-fidelity
 
-The paper wireframes defined four areas: report history, risk map, report form, and report details. The HD design keeps these areas and changes how they work:
+The paper sketches defined four areas: report history, risk map, report form, and report details. The digital wireframes organised them into a five-step report form and a four-tab navigation. The HD design keeps these areas and changes how they work:
 
 | Low-fidelity idea | High-fidelity result | Reason |
 | --- | --- | --- |
@@ -181,6 +188,8 @@ The paper wireframes defined four areas: report history, risk map, report form, 
 | Report details as static information | Status timeline with five states and progress notifications | A report should not stay in limbo; the person needs to know whether the case advances. |
 | No emergency path | Safety check before reporting and an emergency screen with internal UFRO and public numbers | UFROSafe is preventive and must not delay an emergency call. |
 | Navigation varied by screen | One bottom navigation (Inicio, Seguimiento, Mapa) on every screen | Consistency and predictable movement between flows. |
+| Four tabs, including *Cuenta* | Three tabs: Inicio, Seguimiento, Mapa | Account and information are outside the Milestone 1 scope (one primary flow and two secondary flows). |
+| Main action *Reportar casi accidente* | Main action *Reportar un riesgo* | Class feedback: "casi accidente" reads strangely to users. |
 
 ## Usability, accessibility, and iteration
 
@@ -238,4 +247,5 @@ The project is developed for the User Experience Design and Human-Computer Inter
 | [`assets/Diagrama.png`](./assets/Diagrama.png) | Navigation flow / information-architecture diagram. |
 | [`assets/Customer_Journey_Map.png`](./assets/Customer_Journey_Map.png) | Customer Journey Map. |
 | [`assets/Lowfi_wireframe1.jpg`](./assets/Lowfi_wireframe1.jpg) – [`Lowfi_wireframe6.jpg`](./assets/Lowfi_wireframe6.jpg) | Six photographed low-fidelity paper wireframes. |
+| [`assets/lofi/`](./assets/lofi/) | Digital low-fidelity wireframes exported from the Figma *Lo FI* page. |
 | [`assets/hd/`](./assets/hd/) | High-fidelity screens exported from the Figma prototype. |
