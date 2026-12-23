@@ -30,7 +30,7 @@ UFROSafe is a mobile-first concept that helps students, staff, and faculty repor
   - [Surface: high-fidelity interfaces](#5-surface-high-fidelity-interfaces)
 - [Usability, accessibility, and iteration](#usability-accessibility-and-iteration)
 - [Heuristic evaluation](#heuristic-evaluation)
-- [Milestone 2: Human–AI interaction self-audit](#milestone-2-humanai-interaction-self-audit)
+- [Human–AI interaction self-audit](#humanai-interaction-self-audit)
 - [AI usage log](#ai-usage-log)
 - [Project context](#project-context)
 
@@ -272,7 +272,7 @@ The five problems with the highest average criticality (IDs 11, 8, 2, 3, and 4) 
   </tr>
 </table>
 
-## Milestone 2: Human–AI interaction self-audit
+## Human–AI interaction self-audit
 
 ### Audited feature
 
