@@ -30,7 +30,6 @@ UFROSafe is a mobile-first concept that helps students, staff, and faculty repor
   - [Surface: high-fidelity interfaces](#5-surface-high-fidelity-interfaces)
 - [Usability, accessibility, and iteration](#usability-accessibility-and-iteration)
 - [Heuristic evaluation](#heuristic-evaluation)
-- [Milestone 1 feedback and changes](#milestone-1-feedback-and-changes)
 - [Milestone 2: Human–AI interaction self-audit](#milestone-2-humanai-interaction-self-audit)
 - [AI usage log](#ai-usage-log)
 - [Project context](#project-context)
@@ -272,23 +271,6 @@ The five problems with the highest average criticality (IDs 11, 8, 2, 3, and 4) 
     <td></td>
   </tr>
 </table>
-
-## Milestone 1 feedback and changes
-
-The table below lists each observation received at the Milestone 1 presentation and the change made in the Figma prototype.
-
-| Feedback | Change made | Screens |
-| --- | --- | --- |
-| Some flows were not connected. | The prototype was audited screen by screen. After *Enviar*, the sending screen now advances automatically to the confirmation, and a failed offline send advances to the error screen. Every screen now has at least one way in and one way out. | A07, A07X, A08, X01 |
-| Footer menus were not standardized (black and white). | One bottom navigation component, in a single dark style, is used on every screen, including form steps. | All screens |
-| Inconsistent buttons and texts. | All actions use one button component (56 px) with primary and secondary variants. Redundant helper text inside buttons was removed and status names now match across screens. | All screens |
-| Buttons too low on mobile, in the space reserved for system menus. | System status and home-indicator bars were added to every frame, and all buttons now sit above the bottom navigation. | All screens |
-| "Casi accidente" reads strangely. | The main action is now *Reportar un riesgo*, and the home question is *¿Viste algo que pudo terminar en accidente?* | H00 and report flow |
-| It was not clear how the person knows whether the case advances. | A status timeline with five visible states, an opt-in for progress notifications on the confirmation screen, and a notification that opens the report's status. | A08, C02, C03, C03.0–C03.5, N01 |
-| Include internal UFRO emergency numbers, not only external ones. | The emergency screen lists internal UFRO contacts first, then public services. | E00 |
-| The Benchmark was rated *Malo* in the progress checks. | The comparisons were checked against public sources and rebuilt as an exploration guide, a comparison table, and the quadrant idea map with corrected app tags. Three claims from the first version were corrected. | [Benchmark](#benchmark) |
-| The Customer Journey Map was rated *Malo* in the progress checks. | The map was rebuilt in English with the implemented HD interfaces under each stage, the opportunities marked as implemented, and an AI layer row for Milestone 2. The Milestone 1 version is kept for comparison. | [Customer Journey Map](#customer-journey-map) |
-| AI Usage Log had no human decisions. | The log below now records the team's decisions per assisted artifact. | [AI usage log](#ai-usage-log) |
 
 ## Milestone 2: Human–AI interaction self-audit
 
