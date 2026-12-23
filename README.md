@@ -30,6 +30,7 @@ UFROSafe is a mobile-first concept that helps students, staff, and faculty repor
   - [Surface: high-fidelity interfaces](#5-surface-high-fidelity-interfaces)
 - [Usability, accessibility, and iteration](#usability-accessibility-and-iteration)
 - [Milestone 1 feedback and changes](#milestone-1-feedback-and-changes)
+- [Milestone 2: Human–AI interaction self-audit](#milestone-2-humanai-interaction-self-audit)
 - [AI usage log](#ai-usage-log)
 - [Project context](#project-context)
 
@@ -210,9 +211,90 @@ The table below lists each observation received at the Milestone 1 presentation 
 | Include internal UFRO emergency numbers, not only external ones. | The emergency screen lists internal UFRO contacts first, then public services. | E00 |
 | AI Usage Log had no human decisions. | The log below now records the team's decisions per assisted artifact. | [AI usage log](#ai-usage-log) |
 
+## Milestone 2: Human–AI interaction self-audit
+
+### Audited feature
+
+**AI photo check.** When a person adds a photo to a report, an AI model checks whether it shows a face or personal data (for example a name or ID number on a document) before it is attached. The purpose is to protect the privacy of third parties who appear in photos of campus risks. The photo is optional, so the check never blocks a report.
+
+Audited screens (all other screens are out of scope):
+
+| Code | Screen | Role in the feature |
+| --- | --- | --- |
+| A05 / A05T | *¿Quieres agregar algo?* (step 4 of 5) | Announces the check before the photo is taken or chosen. |
+| A05IA | *Revisa esta foto* | Shows a photo the AI flagged, why, and what the person can do. |
+| A05F | *Foto agregada* | Photo attached after the check passed. |
+| A05FR | *Foto adjuntada para revisión* | Photo attached after the person overrode the AI. |
+
+### Judgment scale
+
+Judgments follow an adaptation of the procedure in Amershi et al. (2019), which rated each example on a 5-point semantic differential. We use a categorical judgment per guideline (Meets, Partial, Does not meet, Not applicable), oriented to design decisions. Every Partial specifies what is met and what is not, and every Not applicable explains why the guideline is irrelevant to the audited feature.
+
+### Applicability filter (before judging)
+
+| Guideline | Why it does not apply |
+| --- | --- |
+| G12 Remember recent interactions | Each photo is checked on its own and the check holds no dialogue. Earlier answers in the report (location, category) are kept by the form, not by the AI. |
+| G13 Learn from user behavior | **Design decision:** the check is not personalised. Every person's photos are checked with the same criteria, so a reporter's history never changes how strictly their photos are treated (see G6). |
+| G14 Update and adapt cautiously | The check returns one result per photo and never changes it afterwards, nor any other field of the report. Nothing adapts while the person is using the form. Changes to the model between versions are covered by G18. |
+
+### AI error matrix
+
+| ID | AI error | Cost for the person | Interface response | Screens | Guidelines |
+| --- | --- | --- | --- | --- | --- |
+| E01 | **False positive.** A photo of a real risk (an exposed cable, a wet floor) is flagged because a person or a poster appears in the background. | The reporter loses the evidence or gives up on the report; the risk may stay unattended. | The reason is shown, and *La foto está bien, adjuntarla* attaches it for human review without delaying the report. | A05IA → A05FR | G8, G9, G11, G15, G16 |
+| E02 | **False negative.** A photo with an identifiable face or a document with personal data passes the check. | A third party's privacy is exposed to the people handling the report, without their consent. | A05 says what is checked and that the AI can be wrong; A05F reminds the reporter to check for faces and personal data before continuing. | A05, A05F | G1, G2, G6 |
+| E03 | **Ambiguous input.** A dark or blurry photo taken at night, where the AI cannot tell what it shows. | The person receives a verdict that looks equally certain whether the AI was sure or not. | Hedged wording (*Parece mostrar…*, *podría ser*) and two alternatives. A separate low-confidence state is not designed yet (see G10). | A05IA | G2, G10 |
+
+### Audit table
+
+| Guideline | Screen / flow | Judgment (first audit) | Evidence | Linked error | Design change and re-audit |
+| --- | --- | --- | --- | --- | --- |
+| G1 Make clear what the system can do | A05, A05T | Partial | Met: the notice under *Foto* said *La IA revisará la foto para detectar posible contenido no apto*, so the check was not hidden. Not met: *contenido no apto* did not say what the AI looks for. | E02 | The notice now names what is checked: *rostros o datos personales*. Partial → **Meets**. |
+| G2 Make clear how well the system can do what it can do | A05, A05IA | Partial | Met: the A05IA callout said *posiblemente no apta*. Not met: the A05IA title *Foto no válida* stated the verdict as a fact, and A05 never said the AI can be wrong. | E02, E03 | A05 adds *Puede equivocarse*; the A05IA title is now *Revisa esta foto*. Partial → **Meets**. |
+| G3 Time services based on context | A05 → A05IA | Meets | The check runs immediately after *Tomar foto*, inside step 4, when retaking the photo is still easy. It does not interrupt at *Enviar*, when a rejection would cost more. | — | No change. **Meets**. |
+| G4 Show contextually relevant information | A05IA | Meets | The result appears in the photo step (stepper *Paso 4 de 5 · Detalle*) and refers only to the photo just taken. | — | No change. **Meets**. |
+| G5 Match relevant social norms | A05IA | Partial | Met: informal *tú* and a calm tone, as in the rest of the app. Not met: *Foto no válida* and *contenido no apto* sound like an accusation to a student who is helping by reporting a risk. | E01 | Title *Revisa esta foto*, callout *Parece mostrar un rostro* and the reason *Para cuidar su privacidad*. Partial → **Meets**. |
+| G6 Mitigate social biases | A05IA, A05FR | Partial | Met: the same check applies to everyone and uses no data about the reporter (G13); no rejection blocks a report. Not met: face detectors can perform worse for some skin tones or for people wearing helmets or masks, and the prototype cannot show or measure this. | E01, E02 | The override (A05FR) and human review limit the effect of an unequal error. **Partial (declared)**: it must be checked with the real model and with diverse evaluators in the Wizard of Oz test. |
+| G7 Support efficient invocation | A05 | Meets | The check starts automatically after *Tomar foto* or *Elegir de la galería*; there is no extra step. | — | No change. **Meets**. |
+| G8 Support efficient dismissal | A05IA | Partial | Met: *Continuar sin foto* dismisses the photo at no cost. Not met: the person could not dismiss the AI's verdict and keep the photo. | E01 | New text action *La foto está bien, adjuntarla*. Partial → **Meets**. |
+| G9 Support efficient correction | A05IA | Does not meet | When the AI was wrong, the only options were *Tomar otra foto* or *Continuar sin foto*; the correct photo could not be kept. | E01 | *La foto está bien, adjuntarla* leads to A05FR, which keeps the photo. Does not meet → **Meets**. |
+| G10 Scope services when in doubt | A05IA | Partial | Met: hedged wording and two alternatives instead of silently dropping the photo. Not met: the same screen appears whether the AI is sure or unsure; there is no low-confidence state. | E03 | Not changed in this iteration (priority 2). **Partial (declared)**: a low-confidence state that attaches the photo for review, without asking, will be tested in the Wizard of Oz session. |
+| G11 Make clear why the system did what it did | A05IA | Does not meet | The callout only said *La IA marcó la foto como posiblemente no apta*, with no reason. | E01 | The callout now names what was detected: *La IA detectó lo que podría ser el rostro de una persona*. Does not meet → **Meets**. |
+| G12 Remember recent interactions | — | Not applicable | See the applicability filter. | — | — |
+| G13 Learn from user behavior | — | Not applicable | Design decision: no personalisation (see the applicability filter). | — | — |
+| G14 Update and adapt cautiously | — | Not applicable | See the applicability filter. | — | — |
+| G15 Encourage granular feedback | A05IA | Does not meet | There was no way to say that this specific result was wrong. | E01 | *La foto está bien, adjuntarla* reports the error on this result, and A05FR confirms *Marcaste que la IA se equivocó*. Does not meet → **Meets**. |
+| G16 Convey the consequences of user actions | A05IA, A05FR | Does not meet | Nothing explained what happened after overriding or skipping the photo. | E01 | A05FR explains that a person from Prevención de Riesgos will review the photo and that the report is not delayed. Does not meet → **Partial (declared)**: it does not say whether corrections improve future checks, because the team has not decided whether they will be used for that, and the prototype must not promise it. |
+| G17 Provide global controls | A05 | Does not meet | There is no setting to turn the check off. | E02 | **Not corrected, justified**: the check protects people who did not consent to be photographed, so the reporter cannot turn it off for them. The person always keeps control of their own report: the photo is optional and every verdict can be overridden. |
+| G18 Notify users about changes | — | Does not meet | There is no way to tell users when the check starts detecting new kinds of content. | — | **Not corrected, justified** (priority 3): no change to the model is planned during the project. If the criteria change, the *Información* screen will list them. |
+
+**First audit:** 3 Meets (G3, G4, G7), 6 Partial (G1, G2, G5, G6, G8, G10), 6 Does not meet (G9, G11, G15, G16, G17, G18), 3 Not applicable (G12, G13, G14).
+
+**After the redesign:** 10 Meets, 3 Partial (G6, G10, G16), 2 Does not meet with justification (G17, G18), 3 Not applicable.
+
+### Prioritisation by cost of error
+
+| Priority | Guidelines | Error | Cost for the person | Response |
+| --- | --- | --- | --- | --- |
+| 1 | G8, G9, G11, G15 | E01 false positive | Evidence is lost or the report is abandoned, so a real risk may go unattended. | Reason shown and override with human review (A05IA, A05FR). Done. |
+| 1 | G1, G2, G6 | E02 false negative | A third party's privacy is exposed. | Notice of what is checked and that it can fail; reminder in A05F. Done; G6 stays Partial. |
+| 2 | G5, G16 | E01 false positive | The reporter feels accused or does not know what happens next, and may stop using the channel. | New wording in A05IA and explanation in A05FR. Done; G16 stays Partial. |
+| 2 | G10, G2 | E03 ambiguous input | A verdict that looks certain when it is not. | Hedged wording done; low-confidence state planned for the Wizard of Oz test. |
+| 3 | G17, G18 | — | Less control over the feature and no notice of changes. | Justified and not corrected (see the table). |
+
+### Redesigned screens
+
+| A05 notice | A05IA flagged photo | A05FR override |
+| --- | --- | --- |
+| ![A05 notice](./assets/hd/HD_06_Description_Photo.png) | ![A05IA flagged photo](./assets/hai/HAI_A05IA_Photo_Check.png) | ![A05FR override](./assets/hai/HAI_A05FR_Override.png) |
+| *La IA revisa si la foto muestra rostros o datos personales. Puede equivocarse.* (G1, G2) | Non-accusatory title, the reason, and *La foto está bien, adjuntarla* (G5, G8, G9, G11, G15). | Confirms the correction and explains what happens next (G15, G16). |
+
+The audit covers only what is visible in the interface. It does not establish that the model is accurate or fair, which is why the error matrix and the Wizard of Oz evaluation remain necessary.
+
 ## AI usage log
 
-Generative AI was used only to iterate the high-fidelity interfaces in Figma and to draft this README. Research, personas, the Value Proposition Canvas, the benchmark, the Customer Journey Map, the navigation flow, and the paper low-fidelity wireframes were produced by the team without AI.
+Generative AI was used only to iterate the high-fidelity interfaces in Figma, to draft this README, and to draft the Milestone 2 self-audit. Research, personas, the Value Proposition Canvas, the benchmark, the Customer Journey Map, the navigation flow, and the paper low-fidelity wireframes were produced by the team without AI.
 
 Each prompt is stored verbatim, with its author, tool, date, three human decisions, and approval, in the [prompt log repository](https://github.com/TilinInsano312/UFROSafe-ux-develop/tree/default/ai_log/entries). The table below consolidates that log by artifact. Human decisions are taken from the team's own follow-up instructions and reviews recorded in those prompts.
 
@@ -228,6 +310,7 @@ Each prompt is stored verbatim, with its author, tool, date, three human decisio
 | Prototype flow check (all screens) | Claude Code; instruction: check the prototype for flow inconsistencies, then fix them (`AI-20261216T204509Z`, `AI-20261216T205756Z`). | 1. **Accepted** new success-state screens for location, photo, and filters, so the main flow can be walked end to end. 2. **Accepted** back links that return to the previous screen and edits that return to review, so no step is repeated. 3. **Accepted** removing the back button from the sending screen, to prevent duplicate or lost reports. |
 | Milestone 1 feedback pass (A07, A07X, N01, C03.2N, C02) | Claude Code; instruction: apply the Milestone 1 feedback in Figma and update this repository. | 1. **Accepted** automatic transitions after sending, because the main flow stopped at the sending screen. 2. **Accepted** a notification that refers to the user's own report and opens its status, so the tracking story is coherent. 3. **Accepted** tighter spacing in *Mis reportes*, so no content is hidden by the navigation. |
 | Photo content check screen (A05, A05IA) — Milestone 2 | Codex; instruction: add a notice that AI checks photos for inappropriate content, and a screen for a rejected photo (`AI-20261223T025158Z`). | 1. **Accepted** telling the user before the photo that AI will check it, so the automatic check is never hidden. 2. **Accepted** uncertain wording (*posiblemente no apta*), because the AI can be wrong. 3. **Accepted** *Continuar sin foto*, because an AI rejection must never block an optional step. |
+| Milestone 2 HAI self-audit and photo-check redesign (A05, A05T, A05IA, A05FR) | Claude Code; instruction: draft and complete the self-audit with the 18 guidelines, including the error matrix and the redesign. | The judgments, the error matrix, and the redesign were drafted by the AI. The team still has to review them together before submission, especially G5 and G6, which require diverse evaluators. |
 
 This log does not claim AI assistance for research, personas, the canvas, the benchmark, the journey map, the navigation flow, or the low-fidelity wireframes.
 
