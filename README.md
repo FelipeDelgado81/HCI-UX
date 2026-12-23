@@ -110,9 +110,9 @@ The benchmark compares UFROSafe with four apps that solve part of the same probl
 | Emergency path | Yes: emergency and first-aid buttons, 5-second cancel | Yes: message or call security | Yes: alerts neighbours; agreements with Carabineros | No | Yes: shortcut to UFRO and public numbers |
 | Availability and complaints | Subscribing institutions only; battery drain in reviews | Where the organisation integrates it; background location | Chile, free with premium; criticised for unnecessary reports | Organisation subscription; built for staff | UFRO only; concept prototype |
 
-![UFROSafe benchmark: exploration guide, comparison table, and idea map](./assets/Benchmark_M2.png)
+![UFROSafe benchmark idea map, Milestone 2](./assets/Benchmark_M2.png)
 
-**Idea map.** *Strengthen*: anonymous reporting (LiveSafe), photo and location evidence and status after reporting (LiveSafe, SafetyCulture). *Include*: reporting without an account (only SafetyCulture's QR reports do it), an anonymous tracking code with visible states, a campus-scale risk map (SOSAFE maps neighbourhoods), and a privacy check on photos. *Reduce*: onboarding before the first report, required form fields, and background location. *Eliminate*: mandatory registration, a public social feed of reports, and administrative workflows in the reporter's view.
+**Idea map.** The board keeps the Milestone 1 format: a cross with four quadrants (*Strengthen*, *Include*, *Reduce*, *Eliminate*). Each pattern carries the tags of the apps where it was found in public sources (SZ, LS, SO, SC; UF marks patterns that apply to UFROSafe), and a star marks the patterns with the highest impact for UFROSafe. Milestone 2 adds *Privacy check on photos (AI)* to *Include* and *Background location use* to *Reduce*.
 
 **Corrections from the Milestone 1 benchmark.** The first version credited SafeZone and SOSAFE with configurable anonymity and SafeZone with photo reports; neither was found in public sources, so only LiveSafe is credited with anonymity. Reporting without login was listed as unique to UFROSafe, but SafetyCulture already allows it through QR codes. Follow-up after reporting is now credited to LiveSafe (two-way chat) and SafetyCulture (assigned issues); SOSAFE only partly, through its community feed.
 
@@ -247,7 +247,7 @@ The table below lists each observation received at the Milestone 1 presentation 
 | "Casi accidente" reads strangely. | The main action is now *Reportar un riesgo*, and the home question is *¿Viste algo que pudo terminar en accidente?* | H00 and report flow |
 | It was not clear how the person knows whether the case advances. | A status timeline with five visible states, an opt-in for progress notifications on the confirmation screen, and a notification that opens the report's status. | A08, C02, C03, C03.0–C03.5, N01 |
 | Include internal UFRO emergency numbers, not only external ones. | The emergency screen lists internal UFRO contacts first, then public services. | E00 |
-| The Benchmark was rated *Malo* in the progress checks. | The comparisons were checked against public sources and rebuilt as an exploration guide, a comparison table, and an idea map. Three claims from the first version were corrected. | [Benchmark](#benchmark) |
+| The Benchmark was rated *Malo* in the progress checks. | The comparisons were checked against public sources and rebuilt as an exploration guide, a comparison table, and the quadrant idea map with corrected app tags. Three claims from the first version were corrected. | [Benchmark](#benchmark) |
 | The Customer Journey Map was rated *Malo* in the progress checks. | The map was rebuilt in English with the implemented HD interfaces under each stage, the opportunities marked as implemented, and an AI layer row for Milestone 2. The Milestone 1 version is kept for comparison. | [Customer Journey Map](#customer-journey-map) |
 | AI Usage Log had no human decisions. | The log below now records the team's decisions per assisted artifact. | [AI usage log](#ai-usage-log) |
 
