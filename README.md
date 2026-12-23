@@ -254,7 +254,7 @@ The five problems with the highest average criticality (IDs 11, 8, 2, 3, and 4) 
 | 5 | Main buttons sat too low on the screen. | Aesthetic and minimalist design | 3.3 | Fixed | All buttons sit above the bottom navigation and the system home indicator. | All screens |
 | 7 | Selection buttons changed shape inconsistently (*Todos los campus*). | Consistency and standards | 3.6 | Fixed | Selected options share one style (outlined card with a check) in the campus and situation lists. | B03, B03S |
 | 6 | Too much empty space on the location screens. | Aesthetic and minimalist design | 4.0 | Not addressed yet | Pending for the next iteration. | A03, A03S |
-| 9 | Location confirmation is a separate screen. | Flexibility and efficiency of use | 3.6 | Not addressed yet | A typed place now continues without an extra screen (A03W); the separate confirmation remains only after *Usar mi ubicación*. | A03, A03W, A03S |
+| 9 | Location confirmation is a separate screen. | Flexibility and efficiency of use | 3.6 | Partly | A typed place now continues without an extra screen (A03W); the separate confirmation remains only after *Usar mi ubicación*. | A03, A03W, A03S |
 | 10 | No sign-in for reporting with identity. | Recognition rather than recall | 4.0 | Not addressed yet | Accounts are outside the product scope; the identity option is still shown without a sign-in flow. | A01, A02I |
 | 12 | No way to withdraw a sent report. | User control and freedom | 3.6 | Not addressed yet | Pending for the next iteration. | C02, C03 |
 
