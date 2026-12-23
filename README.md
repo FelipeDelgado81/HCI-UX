@@ -214,7 +214,7 @@ The table below lists each observation received at the Milestone 1 presentation 
 
 Generative AI was used only to iterate the high-fidelity interfaces in Figma and to draft this README. Research, personas, the Value Proposition Canvas, the benchmark, the Customer Journey Map, the navigation flow, and the paper low-fidelity wireframes were produced by the team without AI.
 
-Each prompt is stored verbatim, with its author, tool, date, three human decisions, and approval, in the [prompt log repository](https://github.com/TilinInsano312/UFROSafe-ux-develop/tree/ux/vicente-ai-log-review/ai_log/entries). The table below consolidates that log by artifact. Human decisions are taken from the team's own follow-up instructions and reviews recorded in those prompts.
+Each prompt is stored verbatim, with its author, tool, date, three human decisions, and approval, in the [prompt log repository](https://github.com/TilinInsano312/UFROSafe-ux-develop/tree/default/ai_log/entries). The table below consolidates that log by artifact. Human decisions are taken from the team's own follow-up instructions and reviews recorded in those prompts.
 
 | Artifact | Tool and assistance | Documented decisions |
 | --- | --- | --- |
