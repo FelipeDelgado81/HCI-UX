@@ -105,7 +105,21 @@ This image presents the benchmark synthesis and competitor references.
 
 The journey follows the experience from noticing a risk through deciding to report, choosing privacy, submitting the report, and checking its result. It highlights fear of identification as a critical moment and maps opportunities such as explaining non-punitive reporting, offering anonymous reporting, minimizing fields, and providing a tracking code.
 
-![UFROSafe Customer Journey Map](./assets/Customer_Journey_Map.png)
+For Milestone 2 the map was rebuilt in English and extended with two rows:
+
+- **Associated interfaces (HD):** the high-fidelity screens that serve each stage, so every opportunity can be traced to what was implemented (for example, stage 5 → A08, C01–C03, N01).
+- **AI layer:** where the AI photo check fits (stage 4) and why the other stages deliberately use no AI.
+
+The barriers row also records the new Milestone 2 finding: a photo can show other people's faces or personal data.
+
+![UFROSafe Customer Journey Map, Milestone 2](./assets/Customer_Journey_Map_M2.png)
+
+<details>
+<summary>Milestone 1 version of the Customer Journey Map</summary>
+
+![UFROSafe Customer Journey Map, Milestone 1](./assets/Customer_Journey_Map.png)
+
+</details>
 
 ### 3. Structure: navigation flow
 
@@ -209,6 +223,7 @@ The table below lists each observation received at the Milestone 1 presentation 
 | "Casi accidente" reads strangely. | The main action is now *Reportar un riesgo*, and the home question is *¿Viste algo que pudo terminar en accidente?* | H00 and report flow |
 | It was not clear how the person knows whether the case advances. | A status timeline with five visible states, an opt-in for progress notifications on the confirmation screen, and a notification that opens the report's status. | A08, C02, C03, C03.0–C03.5, N01 |
 | Include internal UFRO emergency numbers, not only external ones. | The emergency screen lists internal UFRO contacts first, then public services. | E00 |
+| The Customer Journey Map was rated *Malo* in the progress checks. | The map was rebuilt in English with the implemented HD interfaces under each stage, the opportunities marked as implemented, and an AI layer row for Milestone 2. The Milestone 1 version is kept for comparison. | [Customer Journey Map](#customer-journey-map) |
 | AI Usage Log had no human decisions. | The log below now records the team's decisions per assisted artifact. | [AI usage log](#ai-usage-log) |
 
 ## Milestone 2: Human–AI interaction self-audit
@@ -216,6 +231,8 @@ The table below lists each observation received at the Milestone 1 presentation 
 ### Audited feature
 
 **AI photo check.** When a person adds a photo to a report, an AI model checks whether it shows a face or personal data (for example a name or ID number on a document) before it is attached. The purpose is to protect the privacy of third parties who appear in photos of campus risks. The photo is optional, so the check never blocks a report.
+
+**Why this feature, from the personas and the journey.** José Vidal and Alexander Gutiérrez both list *photo attachment* among their needs, and every persona asks for a fast report. The Customer Journey Map shows that the critical moment of the journey is the fear of being exposed (stage 2–3). In stage 4, a photo taken in a shared space (a corridor, a staircase, a lab) easily shows other students or staff, so the same fear applies to them. The AI checks the photo right after it is taken, in stage 4, so the reporter keeps useful evidence without exposing anyone. A fixed rule cannot recognise a face or a name on a document, which is why AI is the right tool here. The other stages use no AI on purpose: privacy is the person's own choice and must never be inferred, and report status comes from staff, not from a prediction (see the AI layer row in the [Customer Journey Map](#customer-journey-map)).
 
 Audited screens (all other screens are out of scope):
 
@@ -311,6 +328,7 @@ Each prompt is stored verbatim, with its author, tool, date, three human decisio
 | Milestone 1 feedback pass (A07, A07X, N01, C03.2N, C02) | Claude Code; instruction: apply the Milestone 1 feedback in Figma and update this repository. | 1. **Accepted** automatic transitions after sending, because the main flow stopped at the sending screen. 2. **Accepted** a notification that refers to the user's own report and opens its status, so the tracking story is coherent. 3. **Accepted** tighter spacing in *Mis reportes*, so no content is hidden by the navigation. |
 | Photo content check screen (A05, A05IA) — Milestone 2 | Codex; instruction: add a notice that AI checks photos for inappropriate content, and a screen for a rejected photo (`AI-20261223T025158Z`). | 1. **Accepted** telling the user before the photo that AI will check it, so the automatic check is never hidden. 2. **Accepted** uncertain wording (*posiblemente no apta*), because the AI can be wrong. 3. **Accepted** *Continuar sin foto*, because an AI rejection must never block an optional step. |
 | Milestone 2 HAI self-audit and photo-check redesign (A05, A05T, A05IA, A05FR) | Claude Code; instruction: draft and complete the self-audit with the 18 guidelines, including the error matrix and the redesign. | The judgments, the error matrix, and the redesign were drafted by the AI. The team still has to review them together before submission, especially G5 and G6, which require diverse evaluators. |
+| Customer Journey Map update for Milestone 2 | Claude Code; instruction: adapt the Customer Journey Map to the rubric with what was implemented. | The AI translated the team's Milestone 1 map into English and added the interfaces and AI layer rows; the stages, needs, barriers, and opportunities are the team's own. The team still has to review the new rows before submission. |
 
 This log does not claim AI assistance for research, personas, the canvas, the benchmark, the journey map, the navigation flow, or the low-fidelity wireframes.
 
