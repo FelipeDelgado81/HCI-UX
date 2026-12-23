@@ -6,7 +6,9 @@ UFROSafe is a mobile-first concept that helps students, staff, and faculty repor
 
 > This repository documents a UXD/HCI design project. It describes a design proposal and its supporting artifacts; it is not documentation for a deployed reporting service.
 
-## Figma: https://www.figma.com/design/bRo8jpToOllqF5iKzCZG5N/UFROSafe?node-id=45-5&t=Pt9uPxCbg5XBiOCH-1
+## Figma: https://www.figma.com/design/bRo8jpToOllqF5iKzCZG5N/UFROSafe?node-id=45-10
+
+## Clickable prototype: https://www.figma.com/proto/bRo8jpToOllqF5iKzCZG5N/UFROSafe?node-id=53-1180&starting-point-node-id=53%3A1180
 
 ## AI LOG: https://github.com/TilinInsano312/UFROSafe-ux-develop
 
@@ -27,6 +29,7 @@ UFROSafe is a mobile-first concept that helps students, staff, and faculty repor
   - [Skeleton: low-fidelity design](#4-skeleton-low-fidelity-design)
   - [Surface: high-fidelity interfaces](#5-surface-high-fidelity-interfaces)
 - [Usability, accessibility, and iteration](#usability-accessibility-and-iteration)
+- [Milestone 1 feedback and changes](#milestone-1-feedback-and-changes)
 - [AI usage log](#ai-usage-log)
 - [Project context](#project-context)
 
@@ -134,21 +137,90 @@ The sketches show early screen concepts for the main reporting and follow-up exp
 
 ### 5. Surface: high-fidelity interfaces
 
+The high-fidelity interfaces are built in Figma as a mobile prototype (390 × 844 px) with a shared component library: buttons, bottom navigation, app bar, status badges, list items, and progress steps. All interface text is in Spanish. Every scoped screen is connected in the [clickable prototype](https://www.figma.com/proto/bRo8jpToOllqF5iKzCZG5N/UFROSafe?node-id=53-1180&starting-point-node-id=53%3A1180), which starts on the home screen.
 
+#### Primary flow: report a risk
+
+| Step | Screen | Purpose |
+| --- | --- | --- |
+| 1 | ![Home](./assets/hd/HD_01_Home.png) | Home. The main action, *Reportar un riesgo*, is the most prominent element; the emergency shortcut is placed directly below it. |
+| 2 | ![Safety check](./assets/hd/HD_02_Safety_Check.png) | Safety check. Asks whether there is an emergency or an injured person before starting, because UFROSafe does not handle emergencies. |
+| 3 | ![Privacy choice](./assets/hd/HD_03_Privacy_Choice.png) | Privacy choice. The person chooses anonymous or identified reporting before giving any details. |
+| 4 | ![Location](./assets/hd/HD_04_Location.png) | Location. Use current location (with a permission notice) or type a building, room, or reference. |
+| 5 | ![Risk category](./assets/hd/HD_05_Risk_Category.png) | Risk category. Three large options replace free text to reduce typing. |
+| 6 | ![Description and photo](./assets/hd/HD_06_Description_Photo.png) | Optional description and photo. |
+| 7 | ![Review](./assets/hd/HD_07_Review.png) | Review. Every answer can be edited before sending. |
+| 8 | ![Confirmation](./assets/hd/HD_08_Confirmation.png) | Confirmation. Shows the tracking code, explains that *received* does not mean *resolved*, and offers progress notifications. |
+
+#### Secondary flows: tracking and risk map
+
+| Screen | Purpose |
+| --- | --- |
+| ![My reports](./assets/hd/HD_10_My_Reports.png) | *Mis reportes*: identified reports with their current status. Anonymous reports are checked with their code. |
+| ![Report status](./assets/hd/HD_11_Report_Status.png) | Report status. A timeline shows the five states (*Enviando, Recibido, En revisión por Prevención, Acción asignada, Resuelto*), the current state, and what happens next. |
+| ![Progress notification](./assets/hd/HD_12_Progress_Notification.png) | Progress notification. A lock-screen notice tells the person when their report changes state and opens its status screen. |
+| ![Risk map](./assets/hd/HD_13_Risk_Map.png) | Risk map. Approximate zones with filters; no point shows who reported. |
+
+#### Emergency and recovery states
+
+| Screen | Purpose |
+| --- | --- |
+| ![Emergency numbers](./assets/hd/HD_09_Emergency_Numbers.png) | Emergency numbers. Internal UFRO contacts appear first, followed by public services (SAMU 131, Bomberos 132, Carabineros 133). |
+| ![Send error](./assets/hd/HD_14_Send_Error.png) | Send error. Explains that the report was not sent and offers retry or review. |
+
+The prototype also includes states for a missing location, a photo that could not be attached, an invalid or unknown tracking code, an empty filter result, and unavailable tracking or map services.
+
+#### From low-fidelity to high-fidelity
+
+The paper wireframes defined four areas: report history, risk map, report form, and report details. The HD design keeps these areas and changes how they work:
+
+| Low-fidelity idea | High-fidelity result | Reason |
+| --- | --- | --- |
+| Report form on a single screen | Five short steps with a progress bar (privacy, location, category, details, review) | Reduce cognitive load and typing on mobile. |
+| Privacy not addressed in the form | Privacy choice is the first step, before any sensitive data | Fear of identification is the critical moment in the Customer Journey Map. |
+| Report details as static information | Status timeline with five states and progress notifications | A report should not stay in limbo; the person needs to know whether the case advances. |
+| No emergency path | Safety check before reporting and an emergency screen with internal UFRO and public numbers | UFROSafe is preventive and must not delay an emergency call. |
+| Navigation varied by screen | One bottom navigation (Inicio, Seguimiento, Mapa) on every screen | Consistency and predictable movement between flows. |
 
 ## Usability, accessibility, and iteration
 
 The interface should prioritize readable text, sufficient contrast, accessible touch targets, clear visual hierarchy, low cognitive load, and one-handed mobile use where practical. Privacy choices should be explained before report details are requested. Emergency situations should be directed to the appropriate official channel.
 
+## Milestone 1 feedback and changes
+
+The table below lists each observation received at the Milestone 1 presentation and the change made in the Figma prototype.
+
+| Feedback | Change made | Screens |
+| --- | --- | --- |
+| Some flows were not connected. | The prototype was audited screen by screen. After *Enviar*, the sending screen now advances automatically to the confirmation, and a failed offline send advances to the error screen. Every screen now has at least one way in and one way out. | A07, A07X, A08, X01 |
+| Footer menus were not standardized (black and white). | One bottom navigation component, in a single dark style, is used on every screen, including form steps. | All screens |
+| Inconsistent buttons and texts. | All actions use one button component (56 px) with primary and secondary variants. Redundant helper text inside buttons was removed and status names now match across screens. | All screens |
+| Buttons too low on mobile, in the space reserved for system menus. | System status and home-indicator bars were added to every frame, and all buttons now sit above the bottom navigation. | All screens |
+| "Casi accidente" reads strangely. | The main action is now *Reportar un riesgo*, and the home question is *¿Viste algo que pudo terminar en accidente?* | H00 and report flow |
+| It was not clear how the person knows whether the case advances. | A status timeline with five visible states, an opt-in for progress notifications on the confirmation screen, and a notification that opens the report's status. | A08, C02, C03, C03.0–C03.5, N01 |
+| Include internal UFRO emergency numbers, not only external ones. | The emergency screen lists internal UFRO contacts first, then public services. | E00 |
+| AI Usage Log had no human decisions. | The log below now records the team's decisions per assisted artifact. | [AI usage log](#ai-usage-log) |
+
 ## AI usage log
 
-This README was drafted with generative-AI assistance from OpenAI using the project context, rubric, examples, and assets supplied for this task.
+Generative AI was used only to iterate the high-fidelity interfaces in Figma and to draft this README. Research, personas, the Value Proposition Canvas, the benchmark, the Customer Journey Map, the navigation flow, and the paper low-fidelity wireframes were produced by the team without AI.
+
+Each prompt is stored verbatim, with its author, tool, and date, in the [prompt log repository](https://github.com/TilinInsano312/UFROSafe-ux-develop/tree/default/ai_log/entries). The table below consolidates that log by artifact. Human decisions are taken from the team's own follow-up instructions and reviews recorded in those prompts.
 
 | Artifact | Tool and assistance | Documented decisions |
 | --- | --- | --- |
 | `README.md` | OpenAI; instruction: create an English README following the supplied rubric, project context, examples, and assets. | 1. Used English to meet the repository language requirement. 2. Kept the primary report flow and no more than two secondary flows, based on the supplied project context. 3. Linked the supplied local assets and preserved the existing hosted project visuals. |
+| HD design system and first screens (Figma pages 03–08) | Codex; instruction: plan and build an HD design aligned with Milestone 1, using UFRO colours and the documented flow (`AI-20261021T024522Z`, `AI-20261021T025813Z`). | 1. **Accepted** privacy choice before sensitive inputs, because fear of identification is the critical moment in the journey. 2. **Accepted** the UFRO blue palette with an extra accent colour, based on UFRO's institutional colour. 3. **Accepted and extended** the short reporting flow with two secondary flows; the team added a map of Campus Andrés Bello. |
+| HD visual iteration v2: home, iconography, mascot (H00, A08) | Claude Code and Codex; instruction: clarify the home, remove example and "prototype" texts, add iconography, give the app more personality (`AI-20261025T000014Z`, `AI-20261025T001154Z`, `AI-20261205T213003Z`, `AI-20261205T213630Z`, `AI-20261205T221618Z`). | 1. **Corrected**: the team asked to replace text-heavy content with icons because the screens were overwhelming. 2. **Rejected** the AI's blue background for the mascot ("it looked wrong") and restored the original colour. 3. **Corrected** the mascot artwork by supplying the team's own SVG to replace the AI-drawn version. |
+| Contrast and visual hierarchy (buttons, navigation, icons) | Codex; instruction: increase contrast of secondary buttons, spacing in the navigation bar, and icon contrast (`AI-20261205T081156Z`, `AI-20261205T212159Z`, `AI-20261206T180117Z`). | 1. **Corrected** secondary actions, which were hard to see, to an outlined variant. 2. **Corrected** the "Cambiar lugar" and back controls after review showed they were still hard to see. 3. **Corrected** A02, A02I, and B03S, which the team found inconsistent with the screens already fixed. |
+| Mobile layout: safe area, system bars, persistent navigation | Claude Code and Codex; instruction: add 24–32 px margin above device menus, then add system bars and the main menu on every screen (`AI-20261216T203219Z`, `AI-20261216T204155Z`, `AI-20261223T024130Z`, `AI-20261223T024601Z`). | 1. **Set** the margin range (24–32 px) so buttons do not collide with device menus. 2. **Corrected** the first result ("raise it a bit more") after reviewing it. 3. **Corrected** spacing after the menu was added to every screen, so each component has room to breathe. |
+| Report tracking section (C02, C03, C03.0–C03.5) | Claude Code; instruction: create a tracking section with five states written by the team, and add internal UFRO emergency numbers (`AI-20261216T215339Z`). | 1. The five states and their texts were **written by the team**; the AI only laid them out. 2. The AI was allowed to propose one extra state; it added *No reparado*. 3. **Corrected** state names later so they match on every screen (`AI-20261216T234019Z`). |
+| UI consistency fix (footer, buttons, texts) | Claude Code; instruction: find and plan fixes for the footer, button, and text inconsistencies reported in class, then run the plan (`AI-20261216T230231Z`, `AI-20261216T234019Z`). | 1. **Accepted** the proposed bottom-spacing rule and the existing icons. 2. **Corrected** buttons whose helper text repeated the title (e.g. A02I), removing the extra text. 3. **Corrected** the emergency question to use the wording recommended in the project document. |
+| Prototype flow check (all screens) | Claude Code; instruction: check the prototype for flow inconsistencies, then fix them (`AI-20261216T204509Z`, `AI-20261216T205756Z`). | 1. **Accepted** the twelve inconsistencies reported and asked for all of them to be fixed. 2. and 3. Pending: the team will document the review of the fixes. |
+| Milestone 1 feedback pass (A07, A07X, N01, C03.2N, C02) | Claude Code; instruction: apply the Milestone 1 feedback in Figma and update this repository. | Pending team review: automatic transitions after sending, a notification that refers to the user's own report, and spacing in *Mis reportes*. |
+| Photo content check screen (A05, A05IA) — Milestone 2 | Codex; instruction: add a notice that AI checks photos for inappropriate content, and a screen for a rejected photo (`AI-20261223T025158Z`). | Pending: this screen belongs to the Milestone 2 AI feature and will be reviewed with the HAI self-audit. |
 
-This entry concerns README drafting; it does not claim AI assistance for research, personas, the canvas, flows, low-fidelity work, or high-fidelity interfaces.
+This log does not claim AI assistance for research, personas, the canvas, the benchmark, the journey map, the navigation flow, or the low-fidelity wireframes.
 
 ## Project context
 
@@ -166,3 +238,4 @@ The project is developed for the User Experience Design and Human-Computer Inter
 | [`assets/Diagrama.png`](./assets/Diagrama.png) | Navigation flow / information-architecture diagram. |
 | [`assets/Customer_Journey_Map.png`](./assets/Customer_Journey_Map.png) | Customer Journey Map. |
 | [`assets/Lowfi_wireframe1.jpg`](./assets/Lowfi_wireframe1.jpg) – [`Lowfi_wireframe6.jpg`](./assets/Lowfi_wireframe6.jpg) | Six photographed low-fidelity paper wireframes. |
+| [`assets/hd/`](./assets/hd/) | High-fidelity screens exported from the Figma prototype. |
